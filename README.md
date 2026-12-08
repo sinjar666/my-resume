@@ -4,6 +4,8 @@ This README provides instructions to set up LaTeX with the `altacv` class and th
 
 [![Build LaTeX document](https://github.com/sinjar666/my-resume/actions/workflows/latex.yml/badge.svg)](https://github.com/sinjar666/my-resume/actions/workflows/latex.yml)
 
+Pushes to `master` and `head-engineering` build the resume and create a release. Master releases retain `v<timestamp>` tags; Head of Engineering releases use `head-engineering-v<timestamp>` tags and a distinct release name.
+
 ## Prerequisites
 
 Ensure you have the following installed on your system:
