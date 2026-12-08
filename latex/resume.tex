@@ -18,6 +18,7 @@
 \documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
 
 \usepackage{xifthen}
+\usepackage{needspace}
 
 \include{./include/constants}
 
@@ -71,8 +72,8 @@
 
 % Final rendering command: icon (if enabled), title, description
 \newcommand{\achievementEntry}[3]{%
-  \cvachievement{\maybeicon{#1}}{\textbf{#2}}{#3}%
-  \divider
+  \par\noindent\cvachievement{\maybeicon{#1}}{\textbf{#2}}{#3}\par
+  \noindent\divider\par
 }
 
 % Override cvevent
@@ -220,22 +221,23 @@
   \color{body}  % Apply the color at the beginning of left column
 }{}
 
-\cvsection{Publications}
+% Render Section
+\Needspace{8\baselineskip}
+\cvsection{Leadership Highlights}
+\input{./include/achievements}
+\loadAchievements
+
+\cvsection{Technical Disclosure}
 
 \nocite{*}
 
 \printbibliography[
   heading=pubtype,
   title={\printinfo{\maybeicon{File*}}{}},
-  type=patent
+  type=misc
 ]
 
-% Render Section
-\cvsection{Most Proud Of}
-\input{./include/achievements}
-\loadAchievements
-
-\cvsection{Skills}
+\cvsection{Leadership \& Technology}
 \input{./include/skills.tex}
 
 
@@ -243,9 +245,7 @@
 
 \cvevent{Chief Technology Officer Program}{Indian School of Business}{2025 -- 2026}{Hyderabad, IN}
 \begin{itemize}
-  \item A program designed to equip technology leaders with the skills and knowledge needed to drive innovation, lead teams, and make strategic decisions in the rapidly evolving tech landscape.
-  \item Focused on AI strategy, enterprise transformation, technology governance, and leadership impact.
-  \item Delivered capstone and action learning projects to apply concepts to real-world technology challenges.
+  \item Executive education in AI strategy, enterprise transformation, and technology governance, including capstone and action learning projects.
 \end{itemize}
 
 \divider
