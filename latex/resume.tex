@@ -1,260 +1,147 @@
-%%%%%%%%%%%%%%%%%
-% This is an sample CV template created using altacv.cls
-% (v1.6.5, 3 Nov 2022) written by LianTze Lim (liantze@gmail.com), based on the
-% CV created by BusinessInsider at http://www.businessinsider.my/a-sample-resume-for-marissa-mayer-2016-7/?r=US&IR=T
-%
-%% It may be distributed and/or modified under the
-%% conditions of the LaTeX Project Public License, either version 1.3
-%% of this license or (at your option) any later version.
-%% The latest version of this license is in
-%%    http://www.latex-project.org/lppl.txt
-%% and version 1.3 or later is part of all distributions of LaTeX
-%% version 2003/12/01 or later.
-%%%%%%%%%%%%%%%%
+\RequirePackage{xifthen}
+\input{config}
 
-%% Use the "normalphoto" option if you want a normal photo instead of cropped to a circle
-% \documentclass[10pt,a4paper,normalphoto]{altacv}
+\ifUseAltaCV
+  \documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
+\else
+  \documentclass[10pt,a4paper]{article}
+\fi
 
-\documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
+\usepackage{iftex}
+\ifUseAltaCV
+  \geometry{left=1.25cm,right=1.25cm,top=1.5cm,bottom=1.5cm,columnsep=1.2cm}
+  \definecolor{ResumeBrown}{HTML}{663D14}
+  \definecolor{SlateGrey}{HTML}{2E2E2E}
+  \definecolor{LightGrey}{HTML}{666666}
+  \colorlet{tagline}{ResumeBrown}
+  \colorlet{heading}{ResumeBrown}
+  \colorlet{headingrule}{ResumeBrown}
+  \colorlet{accent}{ResumeBrown}
+  \colorlet{emphasis}{SlateGrey}
+  \colorlet{body}{LightGrey}
+  \ifthenelse{\boolean{TWO_COLUMN_LAYOUT}}{\usepackage{paracol}}{}
+\else
+  \usepackage[margin=1.35cm,top=1.25cm,bottom=1.25cm]{geometry}
+  \usepackage[hidelinks]{hyperref}
+  \usepackage{enumitem}
+\fi
 
-\usepackage{xifthen}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[default]{lato}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  \usepackage{fontspec}
+  \setmainfont{Lato}
+\fi
+\usepackage{microtype}
 \usepackage{needspace}
 
-\include{./include/constants}
+\DisableLigatures[f]{encoding = *, family = *}
+\input{./include/constants}
 
-%% AltaCV uses the fontawesome5 package.
-%% See http://texdoc.net/pkg/fontawesome5 for full list of symbols.
-
-% Change the page layout if you need to
-\geometry{left=1.25cm,right=1.25cm,top=1.5cm,bottom=1.5cm,columnsep=1.2cm}
-
-\ifthenelse{\boolean{TWO_COLUMN_LAYOUT}} {
-  % The paracol package lets you typeset columns of text in parallel
-  \usepackage{paracol}
-}{}
-
-\usepackage{hyphenat}
-\usepackage[english]{babel}
-
-% Change the font if you want to, depending on whether
-% you're using pdflatex or xelatex/lualatex
-\ifxetexorluatex
-  % If using xelatex or lualatex:
-  \setmainfont{Lato}
-\else
-  % If using pdflatex:
-  \usepackage[default]{lato}
+\setlength{\parindent}{0pt}
+\ifUseAltaCV\else
+  \setlength{\parskip}{2pt}
+  \setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt}
 \fi
+\pagestyle{empty}
 
-% Change the colours if you want to
-\definecolor{ResumeBrown}{HTML}{663D14}
-\definecolor{SlateGrey}{HTML}{2E2E2E}
-\definecolor{LightGrey}{HTML}{666666}
-% \colorlet{name}{black}
-\colorlet{tagline}{ResumeBrown}
-\colorlet{heading}{ResumeBrown}
-\colorlet{headingrule}{ResumeBrown}
-% \colorlet{subheading}{PastelRed}
-\colorlet{accent}{ResumeBrown}
-\colorlet{emphasis}{SlateGrey}
-\colorlet{body}{LightGrey}
-
-% Change some fonts, if necessary
-% \renewcommand{\namefont}{\Huge\rmfamily\bfseries}
-% \renewcommand{\personalinfofont}{\footnotesize}
-% \renewcommand{\cvsectionfont}{\LARGE\rmfamily\bfseries}
-% \renewcommand{\cvsubsectionfont}{\large\bfseries}
-
-% Change the bullets for itemize and rating marker
-% for \cvskill if you want to
-\renewcommand{\itemmarker}{{\small\textbullet}}
-\renewcommand{\ratingmarker}{\maybeicon{Circle}}
-
-% Final rendering command: icon (if enabled), title, description
-\newcommand{\achievementEntry}[3]{%
-  \par\noindent\cvachievement{\maybeicon{#1}}{\textbf{#2}}{#3}\par
-  \noindent\divider\par
+\newcommand{\resumeSection}[1]{%
+  \ifUseAltaCV\cvsection{#1}\else\section*{#1}\fi
 }
-
-% Override cvevent
-\renewcommand{\cvevent}[4]{%
-  \ifthenelse{\boolean{TWO_COLUMN_LAYOUT}}{%
-    % -------------------------
-    % Multi-line layout (original)
-    % -------------------------
-    {\large\color{emphasis}#1\par}
-    \smallskip\normalsize
-    \ifstrequal{#2}{}{}{%
-      \textbf{\color{accent}#2}\par
-      \smallskip
+\newcommand{\resumeRole}[4]{%
+  \ifUseAltaCV
+    \ifthenelse{\boolean{TWO_COLUMN_LAYOUT}}{%
+      {\color{emphasis}\textbf{#1}\par}%
+      {\color{accent}\textbf{#2}\par}%
+      {\small #3 \textbar{} #4\par}\smallskip
+    }{%
+      \noindent{\color{emphasis}\textbf{#1}} \textbar{} {\color{accent}\textbf{#2}} \textbar{} #3 \textbar{} #4\par\smallskip
     }%
-    \ifstrequal{#3}{}{}{{\small\makebox[0.5\linewidth][l]{\maybeicon{Calendar}~#3}}}%
-    \ifstrequal{#4}{}{}{{\small\makebox[0.5\linewidth][l]{\maybeicon{MapMarker}~#4}}}%
-    \par
-  }{%
-    % -------------------------
-    % Single-line compact layout
-    % -------------------------
-    {\normalsize
-      \color{emphasis}#1%
-      \ifstrequal{#2}{}{ }{~~~·~~~\textbf{\color{accent}#2}}%
-      \ifstrequal{#3#4}{}{}{~~~·~~~}%
-      \ifstrequal{#3}{}{}{%
-        \maybeicon{Calendar}~#3%
-        \ifstrequal{#4}{}{ }{~~~·~~~}%
-      }%
-      \ifstrequal{#4}{}{}{%
-        \maybeicon{MapMarker}~#4%
-      }%
-      \par
-    }%
-  }%
-  \medskip\normalsize
+  \else
+    \noindent\textbf{#1}\hfill #3\\
+    \textit{#2}\hfill #4\par\vspace{-1pt}
+  \fi
 }
-
-
-
-%% Use (and optionally edit if necessary) this .tex if you
-%% want to use an author-year reference style like APA(6)
-%% for your publication list
-% \input{pubs-authoryear}
-
-%% Use (and optionally edit if necessary) this .tex if you
-%% want an originally numerical reference style like IEEE
-%% for your publication list
-\input{pubs-num}
-
-%% sample.bib contains your publications
-\addbibresource{sample.bib}
 
 \begin{document}
-\name{\resdataName}
-\tagline{\resdataTagline}
-%% You can add multiple photos on the left or right
 
-\ifshowIcons
-  \photoR{2.5cm}{resume-img}
+\ifUseAltaCV
+  \name{\resdataName}
+  \tagline{\resdataTagline}
+  \ifshowIcons\photoR{2.5cm}{resume-img}\fi
+  \personalinfo{%
+    \email{\resdataEmail}
+    \phone{\resdataPhone}
+    \location{\resdataLocation}
+    \linkedin{\resdataLinkedinHandle}
+    \homepage{\resdataWebsite}
+  }
+  \makecvheader
+\else
+\begin{center}
+  {\LARGE\textbf{\resdataName}}\\[2pt]
+  {\normalsize \resdataTagline}\\[4pt]
+  \resdataLocation{} \textbar{} \href{mailto:\resdataEmail}{\resdataEmail} \textbar{} \resdataPhone\\
+  \href{https://linkedin.com/in/\resdataLinkedinHandle}{linkedin.com/in/\resdataLinkedinHandle} \textbar{}
+  \href{https://\resdataWebsite}{\resdataWebsite}
+\end{center}
 \fi
 
-% \photoL{2cm}{Yacht_High,Suitcase_High}
-\personalinfo{%
-  % Not all of these are required!
-  % You can add your own with \printinfo{symbol}{detail}
-  \email{\resdataEmail}
-  \phone{\resdataPhone}
-  %\mailaddress{Address, Street, 00000 County}
-  \location{\resdataLocation}
-  \github{\resdataGithubHandle}
-  \linkedin{\resdataLinkedinHandle}
-  \homepage{\resdataWebsite}
-
-  %% You can add your own arbitrary detail with
-  %% \printinfo{symbol}{detail}[optional hyperlink prefix]
-  % \printinfo{\maybeicon{Paw}}{Hey ho!}
-  %% Or you can declare your own field with
-  %% \NewInfoFiled{fieldname}{symbol}[optional hyperlink prefix] and use it:
-  % \NewInfoField{gitlab}{\maybeicon{Gitlab}}[https://gitlab.com/]
-  % \gitlab{your_id}
-	%%
-  %% For services and platforms like Mastodon where there isn't a
-  %% straightforward relation between the user ID/nickname and the hyperlink,
-  %% you can use \printinfo directly e.g.
-  % \printinfo{\maybeicon{Mastodon}}{@username@instace}[https://instance.url/@username]
-  %% But if you absolutely want to create new dedicated info fields for
-  %% such platforms, then use \NewInfoField* with a star:
-  % \NewInfoField*{mastodon}{\maybeicon{Mastodon}}
-  %% then you can use \mastodon, with TWO arguments where the 2nd argument is
-  %% the full hyperlink.
-  % \mastodon{@username@instance}{https://instance.url/@username}
-}
-
-\makecvheader
-
+\resumeSection{Executive Profile}
 \input{./include/headline.tex}
 
-%% Depending on your tastes, you may want to make fonts of itemize environments slightly smaller
-\AtBeginEnvironment{itemize}{\small}
-
-\ifthenelse{\boolean{TWO_COLUMN_LAYOUT}} {
-  %% Set the left/right column width ratio to 6:4.
-  \columnratio{0.6}
-
-  % Start a 2-column paracol. Both the left and right columns will automatically
-  % break across pages if things get too long.
-  \begin{paracol}{2}
-
-  % Manually apply the body color to both columns
-  \color{body}  % Apply the color at the beginning of left column
-}{}
-
-\cvsection{Experience}
-
-\cvevent{Director}{VISA}{September 2023 -- Present}{Bengaluru, IN}
-\input{./include/exp-director-visa.tex}
-
-\divider
-
-\cvevent{Senior Engineering Manager}{VISA}{August 2021 -- August 2023}{Bengaluru, IN}
-\input{./include/exp-sr-manager-visa.tex}
-
-\divider  
-
-\cvevent{Staff Full Stack Developer}{VISA}{January 2019 -- July 2021}{Bengaluru, IN}
-\input{./include/exp-staff-eng-visa.tex}
-
-\divider  
-
-\cvevent{Senior Software Engineer}{VISA}{February 2017 -- January 2019}{Bengaluru, IN}
-\input{./include/exp-sr-eng-visa.tex}
-
-\divider  
-
-\cvevent{Senior Software Engineer}{Honeywell Technology Solutions}{December 2012 -- January 2017}{Bengaluru, IN}
-\input{./include/exp-honeywell.tex}
-
-\divider  
-
-\ifthenelse{\boolean{TWO_COLUMN_LAYOUT}} {
-  %% Switch to the right column. This will now automatically move to the second
-  %% page if the content is too long.
-  \switchcolumn
-  \color{body}  % Apply the color at the beginning of left column
-}{}
-
-% Render Section
-\Needspace{8\baselineskip}
-\cvsection{Leadership Highlights}
-\input{./include/achievements}
-\loadAchievements
-
-\cvsection{Technical Disclosure}
-
-\nocite{*}
-
-\printbibliography[
-  heading=pubtype,
-  title={\printinfo{\maybeicon{File*}}{}},
-  type=misc
-]
-
-\cvsection{Leadership \& Technology}
+\resumeSection{Core Expertise}
 \input{./include/skills.tex}
 
+\ifUseAltaCV
+  \ifthenelse{\boolean{TWO_COLUMN_LAYOUT}}{%
+    \columnratio{0.6}
+    \begin{paracol}{2}
+  }{}
+\fi
 
-\cvsection{Education}
+\resumeSection{Professional Experience}
 
-\cvevent{Chief Technology Officer Program}{Indian School of Business}{2025 -- 2026}{Hyderabad, IN}
+\resumeRole{Director, Software Development}{Visa}{September 2023 -- Present}{Bengaluru, India}
+\input{./include/exp-director-visa.tex}
+
+\ifUseAltaCV\else\Needspace{10\baselineskip}\fi
+\resumeRole{Senior Engineering Manager}{Visa}{August 2021 -- August 2023}{Bengaluru, India}
+\input{./include/exp-sr-manager-visa.tex}
+
+\resumeRole{Staff Full Stack Developer}{Visa}{January 2019 -- July 2021}{Bengaluru, India}
+\input{./include/exp-staff-eng-visa.tex}
+
+\resumeRole{Senior Software Engineer}{Visa}{February 2017 -- January 2019}{Bengaluru, India}
+\input{./include/exp-sr-eng-visa.tex}
+
+\resumeRole{Senior Software Engineer (progressed from Project Trainee)}{Honeywell Technology Solutions}{December 2012 -- January 2017}{Bengaluru, India}
+\input{./include/exp-honeywell.tex}
+
+\ifUseAltaCV
+  \ifthenelse{\boolean{TWO_COLUMN_LAYOUT}}{\switchcolumn}{}
+\fi
+
+\resumeSection{Selected Leadership Outcomes}
+\input{./include/achievements.tex}
+
+\resumeSection{Selected Technical Publication}
 \begin{itemize}
-  \item Executive education in AI strategy, enterprise transformation, and technology governance, including capstone and action learning projects.
+  \item S. Mukherjee, D. RC, N. Kumar, and A. P., ``System and method of locking and ranking the resource for utilization in a distributed scheduling system,'' Technology Disclosure Commons, disclosure 5048, 2022. \href{https://www.tdcommons.org/dpubs_series/5048}{View disclosure}
 \end{itemize}
 
-\divider
+\resumeSection{Education}
+\resumeRole{Chief Technology Officer Program}{Indian School of Business}{2025 -- 2026}{Hyderabad, India}
+Executive education in AI strategy, enterprise transformation, and technology governance, including capstone and action learning projects.
 
-\cvevent{B. Tech\ in Computer Science}{SRM University}{2009 -- 2013}{Chennai IN}
+\medskip
+\resumeRole{B.Tech. in Computer Science}{SRM University}{2009 -- 2013}{Chennai, India}
 
-
-\ifthenelse{\boolean{TWO_COLUMN_LAYOUT}} {
-\end{paracol}
-}{}
+\ifUseAltaCV
+  \ifthenelse{\boolean{TWO_COLUMN_LAYOUT}}{\end{paracol}}{}
+\fi
 
 \end{document}
