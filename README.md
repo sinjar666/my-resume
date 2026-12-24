@@ -4,6 +4,17 @@ This README provides instructions to set up LaTeX with the `altacv` class and th
 
 [![Build LaTeX document](https://github.com/sinjar666/my-resume/actions/workflows/latex.yml/badge.svg)](https://github.com/sinjar666/my-resume/actions/workflows/latex.yml)
 
+Pushes to `master`, `head-engineering`, and `flavour/*` build the resume and create a release. Master and flavour releases use `v<timestamp>` tags; Head of Engineering releases use `head-engineering-v<timestamp>` tags and a distinct release name.
+
+## Choose a layout
+
+Edit `latex/config.tex` before compiling:
+
+- `\UseAltaCVtrue` selects the AltaCV template.
+- `\UseAltaCVfalse` selects the simple single-column template (default).
+
+Both layouts use the same resume content. For AltaCV, `TWO_COLUMN_LAYOUT` controls the columns, and `\showIconstrue` enables icons and the photo; these settings do not affect the simple layout.
+
 ## Prerequisites
 
 Ensure you have the following installed on your system:
@@ -68,7 +79,7 @@ texlive-ragged2e texlive-enumitem texlive-tcolorbox texlive-academicons
 
 ```bash
 cd latex
-docker run -it -v $(pwd):/workdir texlive/texlive pdflatex ./resume.tex
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/workdir" -w /workdir texlive/texlive pdflatex -interaction=nonstopmode -halt-on-error resume.tex
 ```
 
 ### Step 2: Compile Your Resume

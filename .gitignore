@@ -2,5 +2,14 @@ latex/*.pdf
 *.aux
 *.log
 *.xmpi
-latex/*.run.xml
-latex/*.bcf
+latex/**/*.run.xml
+latex/**/*.bcf
+latex/**/*.bbl
+latex/**/*.blg
+latex/**/*.out
+latex/**/*.fdb_latexmk
+latex/**/*.fls
+latex/**/*.synctex.gz
+latex/**/*.toc
+latex/**/*.lof
+latex/**/*.lot
